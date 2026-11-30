@@ -15,7 +15,7 @@ class Direction(IntEnum):
             case self.SOUTH: return ['SE', 'S', 'SW']
             case self.WEST: return ['SW', 'W', 'NW']
 
-    def turn(self, pos: int) -> Direction:
+    def turn(self, pos: int) -> 'Direction':
         return Direction((self + pos) % len(Direction))
 
     # NOTE: strafe right = 1, left = -1, none = 0

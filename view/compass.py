@@ -3,6 +3,24 @@ from model.player import Player
 from utils import Rect
 import pyxel
 
+class CompassAnim:
+
+    ANIM_DUR = 1 / (0.4 * 60)
+
+    def __init__(self, start: Direction, end: Direction, rotation: int):
+        self.start = start
+        self.end = end
+        self.rotation = rotation
+        self.progress = 0
+
+    def update(self):
+        if self.progress < 1:
+            self.progress += self.ANIM_DUR
+
+    @property
+    def finished(self) -> bool:
+        return self.progress >= 1
+
 class Compass:
 
     def __init__(self, rect: Rect, player: Player):
@@ -50,21 +68,3 @@ class Compass:
         pyxel.text(x + (self.rect.w // 2), ins_y, direction.compass_markers[1], 11)
         if rotation >= 0:
             pyxel.text(x + (self.rect.w - 8), ins_y, direction.compass_markers[2], 3)
-
-class CompassAnim:
-
-    ANIM_DUR = 1 / (0.4 * 60)
-
-    def __init__(self, start: Direction, end: Direction, rotation: int):
-        self.start = start
-        self.end = end
-        self.rotation = rotation
-        self.progress = 0
-
-    def update(self):
-        if self.progress < 1:
-            self.progress += self.ANIM_DUR
-
-    @property
-    def finished(self) -> bool:
-        return self.progress >= 1

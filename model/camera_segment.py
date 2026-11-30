@@ -2,7 +2,6 @@ from model.tile_type import TileType
 from utils import Rect
 from enum import Enum, property
 
-
 class CameraSegment(Enum):
     LEV3 = 0
     LEV2_LSIDE = 1
@@ -27,8 +26,8 @@ class CameraSegment(Enum):
             case self.LEV2_CEN:   return Rect(18, 18, 28, 28)
 
             # Level 1 (Seams at X=8 and X=56 | 10px side walls)
-            case self.LEV1_LSIDE: return Rect(0, 8, 18, 48)
-            case self.LEV1_RSIDE: return Rect(46, 8, 18, 48)
+            case self.LEV1_LSIDE: return Rect(0, 8, 28, 48)
+            case self.LEV1_RSIDE: return Rect(46, 8, 28, 48)
             case self.LEV1_CEN:   return Rect(8, 8, 48, 48)
 
             # Level 0 (Closest front - edges at 0 and 64)

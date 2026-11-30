@@ -2,6 +2,7 @@ from model.camera_segment import CameraSegment
 from model.direction import Direction
 from model.player import Player
 from model.tile_type import TileType
+from view.wall_panel import WallPanel
 from utils import Rect
 import pyxel
 
@@ -27,7 +28,7 @@ class CameraView:
         self._draw_lev0()
 
     def _draw_skybox(self):
-        pyxel.rect(self.rect.x, self.rect.y, self.rect.w, self.SKY_H, 6)
+        pyxel.rect(self.rect.x, self.rect.y, self.rect.w, self.SKY_H, 7)
         pyxel.rect(self.rect.x, self.rect.maxy - self.GROUND_H, self.rect.w, self.GROUND_H, 11)
 
     def _draw_lev3(self):
@@ -35,7 +36,8 @@ class CameraView:
         rect = CameraSegment.LEV3.frame
         match tile:
             case TileType.WALL:
-                pyxel.rect(rect.x, rect.y, rect.w, rect.h, 8)
+                wp = WallPanel(self.rect.x + rect.x, self.rect.y + rect.y, CameraSegment.LEV3)
+                wp.draw()
 
     def _draw_lev2(self):
         for tile_type in [CameraSegment.LEV2_LSIDE, CameraSegment.LEV2_RSIDE, CameraSegment.LEV2_CEN]:
@@ -43,7 +45,8 @@ class CameraView:
             rect = tile_type.frame
             match tile:
                 case TileType.WALL:
-                    pyxel.rect(rect.x, rect.y, rect.w, rect.h, 14)
+                    wp = WallPanel(self.rect.x + rect.x, self.rect.y + rect.y, tile_type)
+                    wp.draw()
 
     def _draw_lev1(self):
         for tile_type in [CameraSegment.LEV1_LSIDE, CameraSegment.LEV1_RSIDE, CameraSegment.LEV1_CEN]:
@@ -51,7 +54,8 @@ class CameraView:
             rect = tile_type.frame
             match tile:
                 case TileType.WALL:
-                    pyxel.rect(rect.x, rect.y, rect.w, rect.h, 3)
+                    wp = WallPanel(self.rect.x + rect.x, self.rect.y + rect.y, tile_type)
+                    wp.draw()
 
     def _draw_lev0(self):
         for tile_type in [CameraSegment.LEV0_LSIDE, CameraSegment.LEV0_RSIDE]:
@@ -59,7 +63,8 @@ class CameraView:
             rect = tile_type.frame
             match tile:
                 case TileType.WALL:
-                    pyxel.rect(rect.x, rect.y, rect.w, rect.h, 10)
+                    wp = WallPanel(self.rect.x + rect.x, self.rect.y + rect.y, tile_type)
+                    wp.draw()
 
     def _build_segments(self):
         pos = (self.player.x, self.player.y)

@@ -34,8 +34,6 @@ class MapView:
                         self._draw_space(x, y, has_player)
                     case TileType.WALL:
                         self._draw_wall(x, y)
-                    case TileType.DOOR:
-                        self._draw_door(x, y)
                 x += self.TILE_SIZE
             x = self.rect.x
             y += self.TILE_SIZE
