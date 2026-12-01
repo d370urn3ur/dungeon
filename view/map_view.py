@@ -1,6 +1,7 @@
 from model.direction import Direction
 from model.player import Player
 from model.tile_type import TileType
+from model.map import Map
 from utils import Rect
 import pyxel
 from view.compass import Compass
@@ -11,7 +12,7 @@ class MapView:
     SEG_W = 8
     SEG_H = 7
 
-    def __init__(self, rect: Rect, map: list[list[int]], player: Player):
+    def __init__(self, rect: Rect, map: Map, player: Player):
         self.rect = rect
         self.map = map
         self.player = player
@@ -75,7 +76,7 @@ class MapView:
         self.current_segment = []
         seg_x = seg_off_x * self.SEG_W
         seg_y = seg_off_y * self.SEG_H
-        for row in self.map[seg_y:seg_y + self.SEG_H]:
+        for row in self.map.data[seg_y:seg_y + self.SEG_H]:
             self.current_segment.append(
                 row[seg_x:seg_x+self.SEG_W]
             )
