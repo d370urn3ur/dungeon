@@ -15,8 +15,8 @@ class App(ExploreStateMixin, AppProtocol):
 
         self.state = GameState.EXPLORE
 
-        self.player = Player(1, 1, Direction.SOUTH)
         self.map = Map(TEST_MAP, TEST_INTERACTIONS)
+        self.player = Player(1, 1, Direction.SOUTH)
 
         self.hud = HUDView(self.player, self.map)
 

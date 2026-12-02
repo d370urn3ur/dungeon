@@ -47,11 +47,15 @@ class MapView:
         t_size = self.TILE_SIZE - 2
         pyxel.rectb(x + 1, y + 1, t_size, t_size, 5)
         if has_player:
-            indicator_size = t_size - 4
-            (lx, ly) = self.player.direction.get_movement(1, 0)
-            (px, py) = (x + 3, y + 3)
-            pyxel.rect(px, py, indicator_size, indicator_size, 11)
-            pyxel.line(px, py, px + (lx * 3), py + (ly * 3), 12)
+            rotation = 0
+            match self.player.direction:
+                case Direction.EAST:
+                    rotation = 90
+                case Direction.SOUTH:
+                    rotation = 180
+                case Direction.WEST:
+                    rotation = 270
+            pyxel.blt(x, y, 0, 8, 0, self.TILE_SIZE, self.TILE_SIZE, 0, rotation)
 
     def _draw_wall(self, x: int, y: int):
         t_size = self.TILE_SIZE - 2
